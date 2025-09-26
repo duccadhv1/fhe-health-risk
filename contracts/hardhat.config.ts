@@ -23,14 +23,32 @@ const config: HardhatUserConfig = {
         count: 20,
         accountsBalance: '10000000000000000000000', // 10,000 ETH
       },
+      chainId: 31337,
     },
     localhost: {
       url: 'http://127.0.0.1:8545',
+      chainId: 31337,
     },
     'fhevm-testnet': {
       url: process.env.FHEVM_RPC_URL || 'https://devnet.zama.ai',
       chainId: parseInt(process.env.FHEVM_CHAIN_ID || '8009'),
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      gasPrice: 20000000000, // 20 gwei
+      gas: 8000000,
+      timeout: 60000,
+    },
+    'fhevm-mainnet': {
+      url: process.env.FHEVM_MAINNET_RPC_URL || '',
+      chainId: parseInt(process.env.FHEVM_MAINNET_CHAIN_ID || '9000'),
+      accounts: process.env.MAINNET_PRIVATE_KEY ? [process.env.MAINNET_PRIVATE_KEY] : [],
+      gasPrice: 'auto',
+      timeout: 120000,
+    },
+    // Fallback test networks
+    sepolia: {
+      url: process.env.SEPOLIA_RPC_URL || '',
+      chainId: 11155111,
+      accounts: process.env.TESTNET_PRIVATE_KEY ? [process.env.TESTNET_PRIVATE_KEY] : [],
     },
   },
   gasReporter: {
