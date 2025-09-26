@@ -1,5 +1,5 @@
-# FHE Health Risk (Builder Track demo)
-Private Health Survey / Risk Score dApp using FHEVM (skeleton).
+# FHE Health Risk
+Private Health Survey / Risk Score dApp using FHEVM
 
 ## Structure
 - `contracts/` — Hardhat + FHEVM contract skeleton (`HealthRiskFHE.sol`, `deploy.ts`)
